@@ -5,6 +5,10 @@ across projects using different package managers.
 
 Supported: **uv**, **npm**, **bun**.
 
+<p align="center">
+  <img src="assets/references/elfew-mechanic.png" alt="Elfew holding an adjustable wrench and a maintenance toolbox" width="480">
+</p>
+
 ```mermaid
 flowchart TD
     A["few-updater"]
@@ -67,3 +71,5 @@ Versioning is delegated to uv/npm/bun. Releases publish Git refs, not packages.
 For detailed behavior and constraints, see the [specifications](specs/).
 
 bun takes priority over npm when both are detected.
+
+Original FewFewSoft artwork: [CC BY-SA 4.0](assets/references/LICENSE).
