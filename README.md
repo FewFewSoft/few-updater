@@ -9,37 +9,28 @@ Supported: **uv**, **npm**, **bun**.
   <img src="assets/references/elfew-mechanic.png" alt="Elfew holding an adjustable wrench and a maintenance toolbox" width="480">
 </p>
 
-```mermaid
-flowchart TD
-    A["few-updater"]
+## Workflow
 
-    A --> U1
-    A --> V1
-    A --> R1
+![Few updater workflow](workflow.svg)
 
-    subgraph U["upgrade"]
-        direction TB
-        U1["Upgrade deps"] --> U2["Commit"] --> U3["Push"]
-    end
+## Requirements
 
-    subgraph V["bump"]
-        direction TB
-        V1["Bump version"]
-    end
+| Tool | Requirement | Tested version |
+| --- | --- | --- |
+| [Python](https://www.python.org/) ≥ 3.11 | Required | 3.13.5 |
+| [Git](https://git-scm.com/) | Required | 2.47.3 |
+| [uv](https://docs.astral.sh/uv/) | Required | 0.11.13 |
+| [Node.js](https://nodejs.org/) | Optional | 26.13.1 |
+| [npm](https://docs.npmjs.com/) | Optional | 11.20.0 |
+| [Bun](https://bun.sh/) | Optional | 1.4.4 |
 
-    subgraph R["release"]
-        direction TB
-        R1["Bump version"] --> R2["Commit"] --> R3["Tag"] --> R4["Atomic push"]
-    end
+Package managers must be available in the current shell's `PATH`.
 
-    style U stroke-dasharray: 5 5
-    style V stroke-dasharray: 5 5
-    style R stroke-dasharray: 5 5
-```
+When using
+[nvm](https://github.com/nvm-sh/nvm), select the appropriate Node.js version
+before running `few-updater`.
 
 ## Installation
-
-Requires Git and the selected package manager (uv, npm or bun).
 
 ```bash
 uv tool install .
@@ -57,19 +48,7 @@ few-updater release --bump minor
 few-updater release --no-bump
 ```
 
-- `upgrade`: updates dependencies within existing constraints, then automatically
-  commits and pushes changed dependency files without confirmation.
-- `bump`: confirms once (default no) and leaves the native version bump local.
-- `release`: confirms once (default no), bumps patch by default, commits changed
-  version files, and atomically pushes `main` with an annotated version tag.
-  `--bump` selects the increment; `--no-bump` publishes the declared version.
-  An already released HEAD exits successfully without confirmation, even with
-  local version changes.
+## License
 
-Versioning is delegated to uv/npm/bun. Releases publish Git refs, not packages.
-
-For detailed behavior and constraints, see the [specifications](specs/).
-
-bun takes priority over npm when both are detected.
-
-Original FewFewSoft artwork: [CC BY-SA 4.0](assets/references/LICENSE).
+- Software: [Apache 2.0](LICENSE).
+- Original FewFewSoft artwork: [CC BY-SA 4.0](assets/references/LICENSE).

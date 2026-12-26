@@ -3,7 +3,7 @@ name = "few-updater"
 version = "2.1.0"
 description = "Interactive dependency upgrades, version bumps and releases for uv and npm projects"
 readme = "README.md"
-license = "Unlicense"
+license = "Apache-2.0"
 authors = [
     { name = "SuperMiaw", email = "1243988+SuperMiaw@users.noreply.github.com" }
 ]
